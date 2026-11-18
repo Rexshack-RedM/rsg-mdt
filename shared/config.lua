@@ -122,3 +122,10 @@ Config.AllowPushToTalkWhileOpen = true
 Config.PushToTalkControls = {
     0x4BC9DABB, -- INPUT_PUSH_TO_TALK
 }
+
+-- rsg-economy integration (optional). Needs the rsg-economy resource; does nothing when it is not started.
+-- A paid fine is deposited into the treasury of the town nearest to the player (rsg-economy GetRegionAt).
+Config.Economy = {
+    Enabled = true,
+    FineRegion = nil, -- set a region id (e.g. 'valentine') to always use that town instead of the nearest one
+}

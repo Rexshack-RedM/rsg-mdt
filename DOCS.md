@@ -43,3 +43,8 @@ NUI → client callbacks: `finesClerkPay { fineId }`, `finesClerkPayAll`, `fines
 ## Locales
 `locales/*.json` — en, de, el, es, fr, ja, nl, pl, pt-br, ro (required set) plus pt, it, ru, tr. All files share the same 147 keys.
 Plural suffix arguments (`%s` after day/hour/second) are English-only; non-English files consume them with `%.0s` so argument order stays intact.
+
+## rsg-economy integration
+
+`Config.Economy = { Enabled, FineRegion }`. In `rsg-mdt:server:payFine`, after the money is removed and the fine marked paid, the server calls `exports['rsg-economy']:DepositTreasury(region, totalAmount, 'fine #<id>', citizenid)`. `region` is `FineRegion` or `GetRegionAt(player position)`. A player further than the rsg-economy region radius from every town adds nothing to a treasury. Skipped when rsg-economy is not started.
+
