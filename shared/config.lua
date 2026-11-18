@@ -1,6 +1,9 @@
 -- RSG MDT Configuration
 Config = Config or {}
 
+-- build the database tables automatically on start (set false and import sql/mdt.sql for a manual install)
+Config.AutoDatabase = true
+
 -- ============================================
 -- Law Enforcement Jobs
 -- Jobs that can access the MDT system
